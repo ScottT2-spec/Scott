@@ -6,6 +6,7 @@
 <title>Prokip – All-in-One Business Management App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -115,7 +116,8 @@ section{padding:5rem 2rem}
 .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
 .feature-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius);padding:2rem;transition:all .3s}
 .feature-card:hover{border-color:rgba(255,182,0,.3);transform:translateY(-3px)}
-.feature-icon{width:48px;height:48px;background:rgba(255,182,0,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.feature-icon{width:48px;height:48px;background:rgba(255,182,0,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.feature-icon svg{width:24px;height:24px;color:var(--gold);stroke-width:2}
 .feature-card h3{font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:.5rem;color:var(--white)}
 .feature-card p{color:var(--text-muted);font-size:.95rem}
 
@@ -271,32 +273,32 @@ footer .logo-text{margin-bottom:.75rem;display:inline-block;font-size:1.3rem}
     <h2 class="section-title" style="text-align:center">One platform for <strong>POS, inventory, bookkeeping, and accounting</strong></h2>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon">📊</div>
+        <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
         <h3>Real-Time Sales Monitoring</h3>
         <p>Track every transaction as it happens. See exactly what's sold, returned, and collected from anywhere.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📦</div>
+        <div class="feature-icon"><i data-lucide="package-search"></i></div>
         <h3>Smart Inventory Control</h3>
         <p>Automatic stock tracking that flags discrepancies. Get alerts when items are about to finish or expire.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">💰</div>
+        <div class="feature-icon"><i data-lucide="wallet"></i></div>
         <h3>Accounting & Bookkeeping</h3>
         <p>Automated financial records, invoicing, and expense tracking. No accountant needed for daily ops.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">👥</div>
+        <div class="feature-icon"><i data-lucide="users"></i></div>
         <h3>Employee Management</h3>
         <p>Set access levels, monitor activity logs, and track performance. Every action is recorded and auditable.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🏪</div>
+        <div class="feature-icon"><i data-lucide="store"></i></div>
         <h3>Multi-Branch Support</h3>
         <p>Manage all your locations from one dashboard across multiple markets and locations.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📱</div>
+        <div class="feature-icon"><i data-lucide="wifi-off"></i></div>
         <h3>Works Offline</h3>
         <p>Syncs automatically when you're back online — practical for areas with unreliable connectivity.</p>
       </div>
@@ -386,6 +388,9 @@ footer .logo-text{margin-bottom:.75rem;display:inline-block;font-size:1.3rem}
 </footer>
 
 <script>
+// Init Lucide icons
+lucide.createIcons();
+
 // FAQ accordion
 document.querySelectorAll('.faq-q').forEach(q=>{
   q.addEventListener('click',()=>{
