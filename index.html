@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prokip – All-in-One Business Management App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C8A24E;
+  --gold-light:#E8C96A;
+  --gold-dark:#A8842E;
+  --dark:#0A0A0A;
+  --dark-card:#141414;
+  --dark-border:#1F1F1F;
+  --dark-surface:#111111;
+  --text:#F5F5F5;
+  --text-muted:#9A9A9A;
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--dark);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--dark-border)}
+.logo{font-size:1.5rem;font-weight:800;color:var(--gold);letter-spacing:-0.5px}
+.logo span{color:var(--text)}
+.nav-cta{background:var(--gold);color:var(--dark);padding:.6rem 1.5rem;border-radius:50px;font-weight:600;text-decoration:none;font-size:.9rem;transition:all .3s}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 50% 50%,rgba(200,162,78,.08) 0%,transparent 50%);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+.hero-content{max-width:800px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(200,162,78,.1);border:1px solid rgba(200,162,78,.25);color:var(--gold);padding:.4rem 1rem;border-radius:50px;font-size:.85rem;font-weight:500;margin-bottom:2rem}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--gold);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-1.5px}
+.hero h1 .gold{color:var(--gold)}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-cta{display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn{padding:.9rem 2rem;border-radius:50px;font-weight:600;text-decoration:none;font-size:1rem;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border:none}
+.btn-primary{background:var(--gold);color:var(--dark)}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,162,78,.3)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--dark-border)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:900px;margin:4rem auto 0;position:relative;z-index:1}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--gold)}
+.stat-label{font-size:.85rem;color:var(--text-muted);margin-top:.25rem}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:.75rem}
+.section-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem;line-height:1.15}
+.section-sub{color:var(--text-muted);font-size:1.05rem;max-width:600px;line-height:1.7}
+
+/* PROBLEM */
+.problem{background:var(--dark-surface)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.problem-visual{background:linear-gradient(135deg,rgba(200,162,78,.08),rgba(200,162,78,.02));border:1px solid rgba(200,162,78,.15);border-radius:var(--radius);padding:3rem;text-align:center}
+.problem-visual .big-num{font-size:4rem;font-weight:900;color:var(--gold)}
+.problem-visual p{color:var(--text-muted);margin-top:.5rem;font-size:.95rem}
+.problem-list{list-style:none;display:flex;flex-direction:column;gap:1.25rem}
+.problem-list li{display:flex;gap:1rem;align-items:flex-start;font-size:1rem;color:var(--text-muted);line-height:1.6}
+.problem-list li::before{content:'⚠';font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.problem-list li strong{color:var(--text)}
+
+/* SOLUTION / FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.feature-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius);padding:2rem;transition:all .3s}
+.feature-card:hover{border-color:rgba(200,162,78,.4);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.feature-icon{width:48px;height:48px;background:rgba(200,162,78,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem}
+.feature-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.feature-card p{color:var(--text-muted);font-size:.95rem;line-height:1.6}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--dark-surface)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:3rem}
+.testimonial-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius);padding:2rem;position:relative}
+.testimonial-card::before{content:'"';position:absolute;top:1rem;right:1.5rem;font-size:4rem;color:rgba(200,162,78,.15);font-family:Georgia,serif;line-height:1}
+.stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:1rem}
+.testimonial-card blockquote{font-size:1rem;line-height:1.7;color:var(--text-muted);margin-bottom:1.25rem;font-style:italic}
+.testimonial-author{font-weight:600;font-size:.9rem;color:var(--text)}
+.testimonial-role{font-size:.8rem;color:var(--text-muted)}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin-top:3rem;counter-reset:step}
+.step{position:relative;padding:2rem;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius);counter-increment:step}
+.step::before{content:counter(step,decimal-leading-zero);font-size:3rem;font-weight:900;color:rgba(200,162,78,.15);line-height:1;margin-bottom:1rem;display:block}
+.step h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;color:var(--gold)}
+.step p{color:var(--text-muted);font-size:.9rem;line-height:1.6}
+
+/* FAQ */
+.faq-list{max-width:700px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem}
+.faq-item{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius);overflow:hidden}
+.faq-q{padding:1.25rem 1.5rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color .3s;font-size:1rem}
+.faq-q:hover{color:var(--gold)}
+.faq-q::after{content:'+';font-size:1.5rem;color:var(--gold);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 1.5rem}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.5rem 1.25rem}
+.faq-a p{color:var(--text-muted);font-size:.95rem;line-height:1.7}
+
+/* CTA SECTION */
+.cta-section{text-align:center;padding:8rem 2rem;position:relative}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,162,78,.06) 0%,transparent 70%)}
+.cta-section .section-title{max-width:700px;margin:0 auto 1rem}
+.cta-section .section-sub{margin:0 auto 2.5rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--dark-border);padding:3rem 2rem;text-align:center}
+footer p{color:var(--text-muted);font-size:.85rem}
+footer .logo{margin-bottom:1rem;display:inline-block}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .stats{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .problem-grid{grid-template-columns:1fr;gap:2rem}
+  .hero{padding:7rem 1.5rem 3rem}
+  section{padding:4rem 1.5rem}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr 1fr}
+  .navbar{padding:.75rem 1rem}
+  .nav-cta{padding:.5rem 1rem;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Pro<span>kip</span></div>
+  <a href="#cta" class="nav-cta">Get Started →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Trusted by 26,000+ businesses</div>
+    <h1>Stop Losing Money to <span class="gold">Employee Theft</span> & Mismanagement</h1>
+    <p>Prokip is a powerful accounting & business management software that helps you monitor, automate, and grow your business faster — with 100% control.</p>
+    <div class="hero-cta">
+      <a href="#cta" class="btn btn-primary">Start Free Trial</a>
+      <a href="#how" class="btn btn-outline">See How It Works</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">26,000+</div><div class="stat-label">Active Users</div></div>
+      <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Regions Covered</div></div>
+      <div class="stat"><div class="stat-num">₦1.8B+</div><div class="stat-label">Daily Transactions</div></div>
+      <div class="stat"><div class="stat-num">4.8/5</div><div class="stat-label">User Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Your Business Is Bleeding Money — And You Don't Even Know It</h2>
+    <div class="problem-grid">
+      <div class="problem-visual">
+        <div class="big-num">₦300K+</div>
+        <p>Lost per year if an employee steals<br>just ₦1,000 daily from your business</p>
+        <p style="margin-top:1.5rem;color:var(--gold);font-weight:600">What if you have more than one?</p>
+      </div>
+      <ul class="problem-list">
+        <li><strong>Employees adjust stock inventory</strong> to hide stolen goods and cash shortages</li>
+        <li><strong>Sales transactions get manipulated</strong> — records don't match reality, and you won't notice until it's too late</li>
+        <li><strong>CCTV cameras won't save you</strong> — they can't catch someone editing numbers in a notebook or POS system</li>
+        <li><strong>Human wants are unlimited</strong> — even well-paid staff will always need extra money. It's not hate, it's human nature</li>
+        <li><strong>Businesses are shutting down</strong> at record rates — not from low sales, but from profit leakage they never tracked</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <div class="section-label">The Solution</div>
+    <h2 class="section-title">Prokip Fixes Every Loophole in Your Business</h2>
+    <p class="section-sub">One platform for POS, inventory, bookkeeping, accounting, and team management. Built for growing businesses across Africa.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Real-Time Sales Monitoring</h3>
+        <p>Track every transaction as it happens. No more guessing — see exactly what's sold, returned, and collected in real time from anywhere.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>Smart Inventory Control</h3>
+        <p>Automatic stock tracking that flags discrepancies instantly. Know when items go missing before it becomes a pattern.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Accounting & Bookkeeping</h3>
+        <p>Automated financial records, invoicing, and expense tracking. No accountant needed for day-to-day operations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Employee Management</h3>
+        <p>Set access levels, monitor activity logs, and track performance. Every action your staff takes is recorded and auditable.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏪</div>
+        <h3>Multi-Branch Support</h3>
+        <p>Manage all your locations from one dashboard. Same visibility, same control — whether you have 2 branches or 20.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Works Offline Too</h3>
+        <p>No internet? No problem. Prokip syncs automatically when you're back online — perfect for areas with unreliable connectivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="problem" id="how">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Get Started in 30 Minutes or Less</h2>
+    <p class="section-sub">No IT person needed. See it live before you commit to anything.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Book a Free Demo</h3>
+        <p>Pick a time that works for you. We'll confirm within an hour and configure the demo around your industry.</p>
+      </div>
+      <div class="step">
+        <h3>We Understand Your Business</h3>
+        <p>Tell us how you currently run things. We listen — no generic pitch, no slideshow. Just real solutions for your operation.</p>
+      </div>
+      <div class="step">
+        <h3>Live Walkthrough</h3>
+        <p>POS, stock tracking, invoicing, payroll, financial reports — we show only what's relevant to your business.</p>
+      </div>
+      <div class="step">
+        <h3>Go Live Same Day</h3>
+        <p>If Prokip fits, we help set up your trial immediately. Most businesses are fully onboarded within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">What Business Owners Are Saying</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Before Prokip, I was managing my three branches on spreadsheets and WhatsApp forwards. The demo took 25 minutes. By the next week, all three locations were live."</blockquote>
+        <div class="testimonial-author">Tope A.</div>
+        <div class="testimonial-role">Owner, Multi-Branch Electronics Store</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I discovered my cashier had been skimming ₦2,000 daily for months. Prokip caught it in the first week. That's over ₦180,000 I was losing every quarter."</blockquote>
+        <div class="testimonial-author">Amara K.</div>
+        <div class="testimonial-role">Owner, Retail Supermarket</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"My staff learned it in less than 2 days. The training was free, and the offline mode means we never miss a transaction even when NEPA takes light."</blockquote>
+        <div class="testimonial-author">Chidi O.</div>
+        <div class="testimonial-role">Owner, Food & Beverage Business</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <p class="section-sub">Things businesses usually ask before getting started.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Do I need good internet to use Prokip?</div>
+        <div class="faq-a"><p>Prokip also has an offline version that syncs when you're back online, making it practical for areas with unreliable connectivity.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can my staff learn it quickly?</div>
+        <div class="faq-a"><p>Most businesses are fully onboarded within 48 hours. We also train your team at no extra charge.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I'm already using another software?</div>
+        <div class="faq-a"><p>We can help migrate your data so your team does not have to rebuild everything manually.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is this built for businesses across Africa?</div>
+        <div class="faq-a"><p>Yes. Prokip supports everyday realities like local invoicing, multi-currency needs, tax workflows, branches, and teams working across different locations.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does the pricing look like?</div>
+        <div class="faq-a"><p>No hidden setup fees and no surprises. Our team will walk you through pricing that fits your team size, business model, and transaction volume during your demo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-label">Take Control</div>
+    <h2 class="section-title">Your Business Deserves 100% Protection</h2>
+    <p class="section-sub">Join 26,000+ business owners who stopped losing money and started growing with Prokip.</p>
+    <a href="#" class="btn btn-primary" style="font-size:1.1rem;padding:1rem 2.5rem">Book Your Free Demo →</a>
+    <p style="margin-top:1rem;color:var(--text-muted);font-size:.85rem">30 minutes. No commitment. No hidden fees.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Pro<span>kip</span></div>
+  <p>© 2026 Prokip. All-in-one business management for Africa.</p>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    document.querySelectorAll('.faq-item').forEach(i=>{if(i!==item)i.classList.remove('open')});
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
