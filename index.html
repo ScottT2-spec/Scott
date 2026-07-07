@@ -111,6 +111,17 @@ section{padding:5rem 2rem}
 .form-submit{width:100%;padding:1rem;background:var(--navy);color:var(--white);border:none;border-radius:8px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Rubik',sans-serif;margin-top:.5rem}
 .form-submit:hover{background:var(--gold);color:var(--navy)}
 
+/* SUCCESS CARD */
+.success-icon{margin-bottom:1.5rem}
+.success-icon svg{width:72px;height:72px;color:#2ecc71;stroke-width:1.5}
+.success-title{font-family:'Rubik',sans-serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.success-sub{font-size:1.15rem;color:var(--navy);font-weight:600;margin-bottom:1.5rem}
+.success-divider{width:60px;height:3px;background:var(--gold);margin:0 auto 1.5rem;border-radius:3px}
+.success-body{font-size:1rem;color:#444;line-height:1.7}
+.success-phone{display:inline-flex;align-items:center;margin-top:1.25rem;padding:.85rem 2rem;background:var(--navy);color:var(--gold);text-decoration:none;border-radius:8px;font-size:1.25rem;font-weight:700;font-family:'Rubik',sans-serif;transition:all .3s}
+.success-phone:hover{background:var(--gold);color:var(--navy)}
+.success-phone svg{color:inherit}
+
 /* FEATURES GRID */
 .features-section{background:var(--navy);border-top:1px solid var(--dark-border)}
 .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
@@ -312,7 +323,7 @@ footer .logo-text{margin-bottom:.75rem;display:inline-block;font-size:1.3rem}
   <h2 class="section-title" style="color:#fff;max-width:650px;margin:0 auto 1rem">Click the button below and fill in your details</h2>
   <p class="section-sub" style="color:var(--text-muted);max-width:600px;margin:0 auto 2.5rem;font-size:1.05rem">You will get a <strong style="color:var(--gold)">FREE call</strong> from one of our representatives who will help secure your business with Prokip… regardless of your location</p>
 
-  <div class="form-card">
+  <div class="form-card" id="form-card">
     <h3>Enter your correct details to <strong>book a FREE call</strong> with a Prokip representative and <strong>secure your business 100%</strong></h3>
     <form id="prokip-form" onsubmit="handleSubmit(event)">
       <div class="form-group">
@@ -348,6 +359,17 @@ footer .logo-text{margin-bottom:.75rem;display:inline-block;font-size:1.3rem}
       </div>
       <button type="submit" class="form-submit">Yes, I'm Ready to Secure My Business</button>
     </form>
+  </div>
+
+  <!-- SUCCESS STATE -->
+  <div class="form-card" id="success-card" style="display:none;text-align:center">
+    <div class="success-icon"><i data-lucide="circle-check-big"></i></div>
+    <h2 class="success-title">Thank You!</h2>
+    <p class="success-sub">Your Request Was Received Successfully</p>
+    <div class="success-divider"></div>
+    <p class="success-body">A Call Agent Will Call You Within <strong>24 Hrs</strong> To Explain To You More About Prokip And How It Can Help Your Business.</p>
+    <p class="success-body" style="margin-top:1rem">If You Can't Wait For The Call, You Can Call Us Directly On:</p>
+    <a href="tel:+2349019183882" class="success-phone"><i data-lucide="phone" style="width:20px;height:20px;vertical-align:middle;margin-right:.5rem"></i>+234 901 918 3882</a>
   </div>
 </section>
 
@@ -404,24 +426,18 @@ document.querySelectorAll('.faq-q').forEach(q=>{
 function handleSubmit(e){
   e.preventDefault();
   const form=e.target;
-  const data=new FormData(form);
   const btn=form.querySelector('.form-submit');
   btn.textContent='Submitting...';
   btn.disabled=true;
   
   // Simulate submission - replace with actual endpoint
   setTimeout(()=>{
-    btn.textContent='✓ Submitted! We\'ll call you soon';
-    btn.style.background='#2ecc71';
-    btn.style.color='#fff';
-    form.reset();
-    setTimeout(()=>{
-      btn.textContent='Yes, I\'m Ready to Secure My Business';
-      btn.style.background='';
-      btn.style.color='';
-      btn.disabled=false;
-    },4000);
-  },1500);
+    document.getElementById('form-card').style.display='none';
+    const successCard=document.getElementById('success-card');
+    successCard.style.display='block';
+    lucide.createIcons();
+    successCard.scrollIntoView({behavior:'smooth',block:'center'});
+  },1200);
 }
 </script>
 </body>
